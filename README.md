@@ -36,7 +36,7 @@ python scripts/build.py references/demo.json -o demo.html
 
 ## 许可
 
-本仓库暂未指定开源许可证。
+本仓库中的翻页背诵免费版采用 [MIT 许可证](LICENSE)。
 
 ## 作者想说
 
