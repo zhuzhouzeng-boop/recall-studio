@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>离线制卡 · 翻页背诵 Pro</title>
+<style>
+:root{--bg:#f5f6fa;--paper:white;--ink:#202139;--sub:#656981;--border:#e0e2ef;--accent:#5743ca;--mist:#eeebff;--green:#126d5c;--mint:#e1f6ef;--warm:#994217;--cream:#fff1dd;--on:white;color-scheme:light}
+:root.dark{--bg:#12131e;--paper:#1e2030;--ink:#f0effb;--sub:#b0b1c7;--border:#373a50;--accent:#bdb1ff;--mist:#342d54;--green:#83dfbf;--mint:#1b3e38;--warm:#ffbf8b;--cream:#452d22;--on:#1a1232;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,ul{margin:0}button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{background:var(--mist);color:var(--accent);border:0;border-radius:11px;min-height:42px;font-size:14px;font-weight:600;padding:9px 14px}
+button:disabled{opacity:.45;cursor:default}button:not(:disabled):active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible,input:focus,textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
+.width{width:min(1120px,93%);margin:auto}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{background:var(--paper);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+header .width{height:70px}
+.wordmark{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:750}
+.wordmark small{font-size:11px;color:var(--accent);background:var(--mist);padding:1px 6px;border-radius:5px}
+.logo{position:relative;display:block;width:32px;height:35px}
+.logo:before,.logo:after{content:"";position:absolute;inset:4px 7px 4px 2px;border-radius:6px;transform:rotate(-13deg);background:#b5abfb}
+.logo:after{content:"✦";inset:2px 1px 5px 8px;background:#6351d4;transform:rotate(10deg);color:white;text-align:center;line-height:27px}
+.trust{font-size:13px;color:var(--green);display:flex;gap:7px;align-items:center}
+.trust:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.intro{margin:30px auto 22px}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;line-height:1.35}
+.intro p{color:var(--sub);margin-top:6px}
+.workspace{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+section{min-width:0;padding:24px;border-radius:22px;border:1px solid var(--border);background:var(--paper);box-shadow:0 12px 38px -28px #23265d50}
+h2{font-size:18px;display:flex;align-items:center;gap:10px}
+h2 small{font-size:12px;display:inline-grid;place-items:center;width:27px;height:27px;color:var(--accent);background:var(--mist);border-radius:9px}
+label{display:block;font-size:14px;font-weight:650;margin:18px 0 7px}
+input,textarea{font-size:16px;display:block;width:100%;border-radius:12px;padding:12px;background:var(--bg);border:1px solid var(--border)}
+textarea{height:clamp(215px,31vh,385px);resize:vertical;line-height:1.7;tab-size:3}
+input::placeholder,textarea::placeholder{color:var(--sub)}
+.textBtn{background:none;padding:6px 4px;min-height:36px}
+.entry{align-items:baseline;flex-wrap:wrap;gap:2px}
+.entry label{margin-bottom:0}
+.hint,#message,.bottom,.lineLabel{font-size:13px;color:var(--sub)}
+details{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px}
+summary{font-weight:600;color:var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:12px;border-radius:8px;background:var(--paper)}
+.hint{margin-top:12px}
+.plain{background:none;border:1px solid var(--border);color:var(--ink)}
+#count{font-size:13px;color:var(--green);background:var(--mint);border-radius:8px;padding:4px 10px}
+#issues{max-height:150px;overflow:auto;margin:16px 0 8px;border-radius:12px;background:var(--cream);padding:7px}
+#issues button{display:block;text-align:left;overflow-wrap:anywhere;background:transparent;color:var(--warm);font-weight:500;padding:6px 10px}
+#message{margin-top:12px}
+#previewList{max-height:49vh;overflow:auto;padding-right:3px;scrollbar-width:thin}
+#previewList h3{font-size:14px;color:var(--accent);margin:16px 0 0;overflow-wrap:anywhere}
+.card{display:block;position:relative;width:100%;background:transparent;color:var(--ink);text-align:left;border:1px solid var(--border);margin:9px 0;overflow-wrap:anywhere;line-height:1.65;padding:14px 16px}
+.card:hover{border-color:var(--accent)}
+.card p{font-weight:400;margin-top:5px}
+.lineLabel{display:block;margin-top:9px;font-weight:450}
+mark{border-radius:5px;color:var(--accent);background:var(--mist);padding:1px 3px}
+#empty{padding:55px 8px 42px;text-align:center;color:var(--sub)}
+#empty .example{margin:0 auto 24px;position:relative;text-align:left;border:1px solid var(--border);background:var(--paper);padding:22px;border-radius:16px;max-width:320px;box-shadow:0 7px 0 -2px var(--mist),0 14px 0 -5px var(--border)}
+.example b{color:var(--ink);display:block;font-size:18px;margin:12px 0 9px}
+.example small{font-size:13px;color:var(--accent)}
+.actions{display:flex;gap:10px;margin:16px 0 0}
+.actions button{flex:1}
+button.primary{background:var(--accent);color:var(--on);flex:1.5}
+.bottom{padding:18px 0 32px}
+dialog{padding:0;width:min(95vw,1180px);height:94dvh;max-height:96dvh;background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:18px}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#12102f80}
+dialog .row{padding:8px 14px;background:var(--paper);border-bottom:1px solid var(--border)}
+iframe{border:0;width:100%;flex:1;min-height:0}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:790px){
+ .width{width:min(94%,620px)}header .width{height:57px}.wordmark{font-size:17px;gap:5px}.trust{font-size:12px}
+ .intro{margin:18px auto 14px}.intro p{font-size:14px}
+ .workspace{grid-template-columns:1fr;gap:12px}
+ section{padding:16px;border-radius:18px}h2{font-size:16px}
+ label{margin-top:12px}textarea{height:210px}
+ #empty{padding:22px 0 5px}.actions button{padding:10px 5px}
+ #previewList{max-height:56dvh}
+ dialog{width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:0;border-radius:0}
+}
+@@ATLAS_CSS@@
+</style>
+</head>
+<body>
+<header><div class="width row"><div class="wordmark"><span class="logo" aria-hidden="true"></span>翻页背诵 <small>PRO</small></div><span class="trust">本机离线制卡</span></div></header>
+<main class="width">
+ <div class="intro"><div><h1>把期末笔记做成背诵卡</h1><p>粘贴问答，或者给图上的结构名加遮挡。做好后存成一个网页，断网也能背。</p></div>
+ <div class="draftActions"><button id="readDraft" class="plain">打开草稿</button><button id="writeDraft">保存草稿</button><input type="file" id="draftFile" accept=".json" hidden></div></div>
+ <div class="workspace">
+ <section>
+  <div class="row"><h2><small>01</small>整理材料</h2><button id="sample" class="textBtn">试试管理学示例</button><button id="sampleFig" class="textBtn" hidden>试试三角形示例</button></div>
+  <label for="name">题库名称</label><input id="name" maxlength="100" placeholder="例如，管理学期末复习" autocomplete="off">
+  <div class="modeButtons"><button id="textMode" aria-pressed="true">文字问答</button><button id="picMode" aria-pressed="false">识图标注</button></div>
+  <div id="textEditor">
+  <div class="row entry"><label for="source">问答内容</label><button id="pick" class="textBtn">打开 TXT / TSV</button></div>
+  <input type="file" accept=".txt,.tsv,text/plain,text/tab-separated-values" id="upload" hidden>
+  <textarea id="source" spellcheck="false" autocomplete="off" placeholder="# 计划&#10;计划包含什么？ | 目标和行动&#10;目标说明什么？ | 要达到的结果&#10;&#10;也可以直接从表格复制题目、答案两列。"></textarea>
+  <details><summary>怎样分章、挖空和写选择题？</summary>
+   <pre># 控制
+@ 讲义第 2 页
+控制要做什么？ | 确定{{标准}} || 分析{{偏差}}
+问：为什么要制定标准？
+答：用来比较实际结果。</pre>
+   <p>每题写一行，用单竖线分隔题目和答案。也可以按示例分两行写「问」和「答」。两个竖线拆分答案要点，双花括号圈出关键词。章节和来源沿用到下一次设置。</p>
+   <p>选择题单独一行，依次填写题型、题目、选项、正确字母和可选的解析。选项用双竖线分隔，可填 2 到 8 项。也可从表格粘贴这四列或五列。</p>
+   <pre>单选 | 二进制 11 是几？ | 2 || 3 || 4 | B | 2 + 1 = 3
+多选 | 哪些是偶数？ | 2 || 3 || 4 | AC
+判断 | 0 是偶数。 | 正确 || 错误 | A</pre>
+   <p class="hint">普通问答从表格粘贴两列，题目在前，答案在后。暂不支持带换行的单元格。请先把长篇课件交给助手整理成问答。</p>
+  </details>
+  <button id="saveText" class="plain">仅保存问答文本</button>
+  </div>
+  <div id="imageEditor" hidden>
+   <input id="newImage" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+   <div class="row imageActions"><select id="figureList" aria-label="选择图片" hidden></select><button id="addPic">添加图片</button><button id="removePic" class="textBtn" hidden>移除此图</button></div>
+   <p id="imageHint" role="status">选择一张带标注的图片，在文字上拖出矩形，再填写答案。支持 PNG、JPEG、WebP。</p>
+   <div id="figFields" hidden>
+    <label for="chapterName">章节</label><input id="chapterName" maxlength="100">
+    <label for="stem">这张图的提问</label><input id="stem" maxlength="220">
+    <div class="row imageActions"><button id="drawMode" aria-pressed="true">画框</button><button id="moveMode" aria-pressed="false">拖动画面</button>
+    <button class="plain" id="zoomOut" aria-label="缩小">−</button><span id="ratio">1×</span><button id="zoomIn" class="plain" aria-label="放大">+</button></div>
+    <div id="viewport"><div id="board"><img id="baseImage" draggable="false" alt="标注原图"><div id="masks"></div></div></div>
+    <div class="row imageActions"><button id="peek" aria-pressed="false">看原图</button><button id="cancelMove" hidden>取消重画</button><button id="undoBox" class="plain">撤销画框</button></div>
+    <div id="answerFields"></div>
+   </div>
+  </div>
+  <button id="jump">核对题卡 ↓</button>
+  <p class="hint">关页前请保存草稿。草稿包含原文和原图，只保存在下载的文件里。仅修改答案时，可沿用同一题库的进度。</p>
+ </section>
+ <section id="preview">
+  <div class="row"><h2><small>02</small>核对题卡</h2><span id="count" aria-live="polite">等待输入</span></div>
+  <div id="issues" hidden></div>
+  <p id="message" role="status"></p>
+  <div id="empty"><div class="example"><small>01 计划 · 题卡示意</small><b>计划要说清哪两件事？</b><p>想达到的<mark>目标</mark>，以及要采取的<mark>行动</mark>。</p></div><p>粘贴问答后，题卡会出现在这里。</p></div>
+  <div id="previewList"></div>
+  <button id="moreCards" class="textBtn" hidden>显示更多题卡</button>
+  <div class="actions"><button id="test" disabled>试背</button><button id="savePage" class="primary" disabled>下载背诵网页</button></div>
+  <button id="sendDesk" hidden style="width:100%;margin-top:10px">加入本次书桌</button>
+  <p class="hint" id="deskHint" hidden>加入后可和其他课程一起打包。关页前请另存书桌和可编辑草稿。</p>
+  <button id="startOver" class="textBtn">清空并新建课程</button>
+  <p class="hint">试背不保存进度。下载后用浏览器打开 HTML。网页含答案和完整原图，分享前请核对图片、个人信息和使用权限。</p>
+ </section>
+ </div>
+ <div class="bottom">翻页背诵 · 期末自学工具　所有转换都在当前浏览器内完成。</div>
+</main>
+<dialog id="player" aria-label="试背"><div class="row"><b>试背 · 不保存进度</b><button id="close">返回修改</button></div>
+ <iframe title="题卡试背" sandbox="allow-scripts allow-modals allow-downloads"></iframe></dialog>
+<script>
+'use strict';
+window.deskTheme=dark=>document.documentElement.classList.toggle('dark',dark);
+window.deskTheme(matchMedia('(prefers-color-scheme:dark)').matches);
+const template=new TextDecoder().decode(Uint8Array.from(atob('@@PLAYER@@'),c=>c.charCodeAt(0)));
+const $=id=>document.getElementById(id);
+const example=[
+ '# 计划','@ 课件第 6 页',
+ '计划要说清哪两件事？ | 想达到的{{目标}} || 要采取的{{行动}}',
+ '怎样让目标可以核对？ | 写清时间和数量，比如本周完成 20 份有效访谈。',
+ '','# 组织','@ 讲义例 1',
+ '问：两支小组怎样交接？','答：访谈队每晚八点交记录，整理队负责{{核对}}和{{汇总}}。',
+ '','# 控制','@ 讲义例 2',
+ '目标 20 份，完成 16 份，还差多少？ | 20 − 16 = {{4 份}}。',
+ '完成 16 份，目标 20 份，完成率是多少？ | 16 ÷ 20 = {{80%}}。'
+].join('\n');
+const state={list:[],issues:[],merged:0,shown:0};
+function create(tag,text,cls=''){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;return el
+}
+// Stable, non-secret identifiers for matching progress with an edited question.
+function key(str){
+ let a=2166136261,b=5381;
+ for(let i=0;i<str.length;i++){
+  const c=str.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c
+ }
+ return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)
+}
+function jumpTo(line){
+ const field=$('source'),rows=field.value.split('\n');
+ const start=rows.slice(0,line).reduce((n,x)=>n+x.length+1,0);
+ field.focus();field.setSelectionRange(start,start+rows[line].length);
+ field.scrollTop=Math.max(0,line*parseFloat(getComputedStyle(field).lineHeight)-36)
+}
+function blanks(s){
+ const parts=s.split(/\{\{([^{}]+)\}\}/);
+ if(parts.some((t,i)=>t.includes('{{')||t.includes('}}')||i%2&&!t.trim()))
+  throw Error('请检查关键词的双花括号。');
+ return parts
+}
+function read(){
+ state.list=[];state.issues=[];state.merged=0;state.shown=0;
+ const known=new Map(),lines=$('source').value.split('\n');
+ let unit='综合复习',ref='自制笔记',last=null;
+ const issue=(n,msg)=>state.issues.push({n,msg});
+ function add(n,q,answer,choice=null){
+  q=q.trim();
+  const pieces=answer.split('||').map(x=>x.trim());
+  if(!q||pieces.some(p=>!p))return issue(n,'请补全题目和每个答案要点。');
+  let gaps;
+  try{gaps=choice?[[answer]]:pieces.map(blanks)}catch(e){return issue(n,e.message)}
+  const a=gaps.map(p=>p.join(''));
+  if(a.some(p=>!p.trim()))return issue(n,'答案不能为空。');
+  const id='q-'+key(JSON.stringify([unit,q]));
+  if(known.has(id)){
+   const prev=known.get(id);
+   if(prev.c.q!==q||prev.c.u!==unit||JSON.stringify(prev.c.a)!==JSON.stringify(a)||
+     JSON.stringify(prev.c.choices)!==JSON.stringify(choice?.choices)||prev.c.note!==choice?.note||choice&&prev.c.k!==choice.k)
+    return issue(n,'与第 '+(prev.line+1)+' 行同题异答，请核对或改写题目。');
+   if(JSON.stringify(prev.c.gaps||[])!==JSON.stringify(gaps.some(r=>r.length>1)?gaps:[]))
+    return issue(n,'与第 '+(prev.line+1)+' 行挖空位置不同，请统一标记。');
+   prev.refs.add(ref);prev.c.ref=Array.from(prev.refs).join('、');state.merged++;return
+  }
+  const c={id,u:unit,k:a.length>1?'简答':'问答',s:1,q,a,ref};
+  if(choice)Object.assign(c,choice);
+  if(gaps.some(r=>r.length>1))c.gaps=gaps;
+  const row={line:n,c,refs:new Set([ref])};known.set(id,row);state.list.push(row)
+ }
+ function addChoice(n,cells){
+  if(cells.length<4||cells.length>5)return issue(n,'选择题请填题型、题干、选项、答案字母，可另加解析。');
+  const [k,q,items,raw,note]=cells.map(x=>x.trim());
+  const choices=items.split('||').map(t=>t.trim());
+  if(!['单选','多选','判断'].includes(k)||choices.length<2||choices.length>8||
+     new Set(choices).size!==choices.length||choices.some(t=>!t)||k==='判断'&&choices.length!==2)
+   return issue(n,'请用单选、多选或判断，选项用 || 隔开，不可重复。判断题限两个选项。');
+  const labels='ABCDEFGH'.slice(0,choices.length);
+  const keys=[...raw.toUpperCase().replace(/[\s,，、]/g,'')].sort();
+  if(!keys.length||keys.some(t=>!labels.includes(t))||new Set(keys).size!==keys.length||
+     (k==='多选')!==(keys.length>1))return issue(n,'请检查正确字母和题型，多选至少填两个不同字母。');
+  add(n,q,keys.map(t=>t+'. '+choices[labels.indexOf(t)]).join('、'),{k,choices,correct:keys.join(''),note:note||undefined})
+ }
+ if($('source').value.length>1500000){issue(0,'资料超过 150 万字符，请按章拆分。');return}
+ for(let i=0;i<lines.length;i++){
+  const raw=lines[i],line=raw.trim();
+  if(!line)continue;
+  if(last){
+   if(/^答[：:]/.test(line)){add(last.n,last.q,line.slice(2));last=null;continue}
+   issue(last.n,'下一行需要用「答：」开头。');last=null
+  }
+  if(raw.includes('\t')){
+   const cells=raw.split('\t');
+   if(cells[0].trim()==='题型'&&cells[2]?.trim()==='选项')continue;
+   if(cells.length>=4){addChoice(i,cells);continue}
+   if(cells.length!==2){issue(i,'请只复制题目和答案两列。');continue}
+   if(!state.list.length&&/^(题目|问题|question)$/i.test(cells[0].trim())&&/^(答案|answer)$/i.test(cells[1].trim()))continue;
+   add(i,cells[0],cells[1]);continue
+  }
+  if(/^#{1,6}\s/.test(line)){unit=line.replace(/^#{1,6}\s+/,'');ref='自制笔记';continue}
+  if(/^@\s/.test(line)){ref=line.slice(1).trim();continue}
+  if(/^(单选|多选|判断)\s*\|(?!\|)/.test(line)){
+   const cells=[''];
+   for(let j=0;j<line.length;j++){
+    if(line[j]!=='|')cells[cells.length-1]+=line[j];
+    else if(line[j+1]==='|'){cells[cells.length-1]+='||';j++}
+    else cells.push('')
+   }
+   addChoice(i,cells);continue
+  }
+  if(/^问[：:]/.test(line)){last={q:line.slice(2),n:i};continue}
+  const sep=line.indexOf('|');
+  if(sep<0||line[sep+1]==='|'){issue(i,'用 | 分开题目和答案，或粘贴表格中的两列。');continue}
+  add(i,line.slice(0,sep),line.slice(sep+1))
+ }
+ if(last)issue(last.n,'缺少下一行的答案。');
+ if(state.list.length>3000)issue(0,'超过 3000 张，请分成多个题库。')
+}
+function renderRows(){
+ const list=$('previewList'),n=Math.min(state.list.length,state.shown+40);
+ for(let i=state.shown;i<n;i++){
+  const {c,line,figure}=state.list[i];
+  if(!i||state.list[i-1].c.u!==c.u)list.append(create('h3',c.u));
+  const block=create('button',(i+1)+'. '+c.q,'card');
+  block.title=figure?'回到图片标注':'回到原文第 '+(line+1)+' 行';
+  block.onclick=()=>{if(figure)focusBox(c.img,c.target);else{switchEditor(false);jumpTo(line)}};
+  if(c.choices)block.append(create('p',c.choices.map((value,i)=>'ABCDEFGH'[i]+'. '+value).join('　')));
+  for(const row of c.gaps||c.a.map(t=>[t])){
+   const p=create('p','');
+   if(c.choices)p.append(create('mark','正确选项 '));
+   row.forEach((t,index)=>p.append(index%2?create('mark',t):t));block.append(p)
+  }
+  if(c.note)block.append(create('p',c.note,'lineLabel'));
+  block.append(create('small',figure?c.ref+' · 标注 '+(c.target+1):c.ref+' · 第 '+(line+1)+' 行','lineLabel'));list.append(block)
+ }
+ state.shown=n;$('moreCards').hidden=state.shown>=state.list.length
+}
+function update(){
+ read();appendFigures();
+ const n=state.list.length,bad=state.issues.length,title=$('name').value.trim();
+ $('count').textContent=n?new Set(state.list.map(x=>x.c.u)).size+' 章 · '+n+' 题':'等待输入';
+ $('empty').hidden=!!n||!!bad;
+ $('issues').replaceChildren();$('issues').hidden=!bad;
+ for(const row of state.issues.slice(0,10)){
+  const b=create('button',(row.fig==null?'第 '+(row.n+1)+' 行':'图 '+(row.fig+1))+' · '+row.msg);
+  b.onclick=()=>{if(row.fig!=null)focusBox(row.fig,row.box);else{switchEditor(false);jumpTo(row.n)}};$('issues').append(b)
+ }
+ $('message').textContent=bad?'有 '+bad+' 处需要核对。点提示返回原文。':n?
+  (title?(state.merged?'已合并 '+state.merged+' 条重复记录。':'')+'点题卡可回到对应行修改。':'请先填写题库名称。'):'';
+ $('previewList').replaceChildren();renderRows();
+ $('test').disabled=$('savePage').disabled=!n||!!bad||!title;
+ $('sendDesk').disabled=$('savePage').disabled;
+ $('saveText').disabled=!$('source').value.trim()
+ $('writeDraft').disabled=!$('source').value.trim()&&!figures.length;
+}
+function makeDeck(){
+ const title=$('name').value.trim();
+ return {title,key:'manual-'+key(title),images:figures.map(f=>f.src),cards:state.list.map(x=>x.c)}
+}
+function makePage(){
+ const deck=makeDeck();
+ const json=JSON.stringify(deck).replace(/[<>&\u2028\u2029]/g,ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'));
+ return template.replace('@@DECK@@',()=>json)
+}
+function download(data,suffix,type){
+ const name=($('name').value.trim()||'期末笔记').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_');
+ const a=create('a','');
+ a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name+suffix;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function put(name,text){
+ if($('source').value.trim()&&!confirm('这会替换文字问答。确认已保存需要的笔记吗？'))return;
+ if(!figures.length||!$('name').value.trim())$('name').value=name.slice(0,100);
+ $('source').value=text;$('source').scrollTop=0;update()
+}
+$('sample').onclick=()=>put('管理学 · 期末练习',example);
+$('pick').onclick=()=>$('upload').click();
+$('upload').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(!/\.(txt|tsv)$/i.test(f.name)||f.size>5*1024*1024)throw Error('请选择不超过 5 MiB 的 TXT 或 TSV 文件。');
+  const s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(!s.trim()||s.includes('\x00'))throw Error('文件没有可读的问答文字。');
+  put(f.name.replace(/\.[^.]+$/,''),s)
+ }catch(err){$('message').textContent=err instanceof TypeError?'无法读取，请选择 UTF-8 文本。':err.message}
+ finally{e.target.value=''}
+};
+$('moreCards').onclick=renderRows;
+$('jump').onclick=()=>$('preview').scrollIntoView({block:'start'});
+$('source').oninput=$('name').oninput=update;
+$('saveText').onclick=()=>download($('source').value,'.txt','text/plain;charset=utf-8');
+$('savePage').onclick=()=>download(makePage(),'.html','text/html;charset=utf-8');
+$('test').onclick=()=>{
+ const view=document.querySelector('iframe').cloneNode(false);
+ view.srcdoc=makePage();document.querySelector('iframe').replaceWith(view);$('player').showModal()
+};
+$('close').onclick=()=>$('player').close();
+$('player').onclose=()=>{
+ const old=document.querySelector('iframe'),empty=old.cloneNode(false);
+ empty.removeAttribute('srcdoc');old.replaceWith(empty)
+};
+@@ATLAS_JS@@
+$('startOver').onclick=()=>{
+ if(($('source').value||$('name').value||figures.length)&&!confirm('清空当前制卡内容并新建课程？请先保存要继续编辑的草稿。已经加入书桌的课程会保留。'))return;
+ $('source').value=$('name').value='';
+ figures.splice(0);switchEditor(false);selectFigure(-1);update();
+ $('name').focus();window.scrollTo(0,0)
+};
+// Exposed only to the bundled same-origin desk. No message channel accepts external HTML.
+window.attachDesk=fn=>{
+ if(window===window.parent||typeof fn!=='function')return;
+ $('sendDesk').hidden=$('deskHint').hidden=false;
+ $('sendDesk').onclick=()=>{
+  if($('sendDesk').disabled)return;
+  const data=makeDeck();
+  fn({key:data.key,name:data.title,ids:data.cards.map(c=>c.id),page:makePage(),pic:data.cards.filter(c=>c.s===2).length})
+ }
+};
+update();
+</script>
+</body>
+</html>

@@ -2,6 +2,28 @@
 
 期末还有三天，老师划的范围在课件里，例题在讲义里，容易扣分的地方记在本子上。把这几份材料交给支持 Skill 的助手，按章节整理成一份能在手机浏览器里翻答案、标重点、反复自测的离线网页。
 
+## 选哪个版本？
+
+| 想做的事 | 从哪里开始 |
+| --- | --- |
+| 按章节背简答、标重点、遮图识结构、重练薄弱题 | [免费版](SKILL.md)，在仓库根目录运行 |
+| 几门课放进同一张期末书桌，按考试日期安排复习、按章出卷、核对客观题 | [Pro v1.4.0](recall-studio-pro/SKILL.md)，在 `recall-studio-pro/` 目录运行 |
+
+两个版本的源码都可以免费下载和使用。安装 Pro 时，只需将 [recall-studio-pro](recall-studio-pro/) 整个目录作为一个独立 Skill 导入，保留里面的文件结构。
+
+### 用三门示例课试试 Pro
+
+需要 Python 3.9 或更高版本。从仓库根目录运行下面的命令，无需安装额外依赖。
+
+~~~sh
+cd recall-studio-pro
+python scripts/build.py --desk --course references/finals.json --course references/computing.json --course references/demo.json -o finals-desk.html
+python scripts/build.py --workshop -o workshop.html
+cd ..
+~~~
+
+用浏览器打开 `recall-studio-pro/finals-desk.html`，就能练习管理学、大学计算机基础和识图共 29 道示例题。给每门课设好考试时间，首页会提示今天先练哪一科。想自己做卡片，打开 `recall-studio-pro/workshop.html`，粘贴问答或给图片画遮挡框。也可以按 [Pro 题库格式](recall-studio-pro/references/schema.md) 准备自己的材料。
+
 ## 试一段《管理学》笔记
 
 假设复习材料散在三个地方，下面都是原创示例。
@@ -18,7 +40,7 @@
 
 在网页里先遮住答案自己背，再逐点核对。点星号收藏重点，评为「模糊」或「忘了」的题会进入薄弱题。识图时可以给同一张图上的不同标注分别加星。
 
-## 在本地试跑
+## 在本地试跑免费版
 
 需要 Python 3.9 或更高版本。在仓库根目录运行以下命令，内置样例不需要额外安装依赖。
 
@@ -36,10 +58,10 @@ python scripts/build.py references/demo.json -o demo.html
 
 ## 许可
 
-本仓库中的翻页背诵免费版采用 [MIT 许可证](LICENSE)。
+翻页背诵免费版和 Pro 版均采用 [MIT 许可证](LICENSE)。
 
 ## 作者想说
 
-自己整理期末资料、划重点、抽背自测，**免费版完全够用**。计划中的付费版只做一点体验优化，喜欢的话，以后买一份就当顺手给作者打个赏，随意就好。
+自己整理期末资料、划重点、抽背自测，**免费版完全够用**。Pro 多了几处适合多科备考的小优化。WorkBuddy 的 1 元买断版如果上架，喜欢的话可以买一份支持作者。直接用这里的 Pro 源码也完全免费。
 
 做这个小工具就是图个好玩，也希望帮大家在期末周省点时间。用着顺手的话，推荐给室友或同学，我就很开心了。以后还会不定期做些方便大学生学习和生活的 Skill。有什么想省事的地方，欢迎在 Issues 留言。谢谢大家，祝期末顺利！

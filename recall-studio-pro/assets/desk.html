@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>期末书桌 · 翻页背诵</title>
+<style>
+:root{--bg:#f6f7fb;--ink:#23213c;--sub:#686780;--line:#e2e3f0;--paper:white;--accent:#5b45cd;--wash:#efecff;--on:#fff;--green:#067765;--mint:#e0f5eb;--hero:#e9e5ff;--violet:#4b359d;color-scheme:light}
+:root.dark{--bg:#151522;--ink:#f1efff;--sub:#b2b2cb;--line:#39394e;--paper:#212134;--accent:#c2b4ff;--wash:#39335a;--on:#251f46;--green:#8ce0ca;--mint:#233f3f;--hero:#332e57;--violet:#d4ceff;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;border-radius:12px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:active{transform:scale(.98)}
+button:hover{background:var(--wash);color:var(--accent)}
+h1,h2,h3,p{margin:0}
+svg.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1080px,93%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:72px}
+.logo{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:760;letter-spacing:.015em}
+.logo small{color:var(--accent);background:var(--wash);border-radius:6px;font-size:11px;padding:1px 6px}
+.logo svg{width:35px}
+#shade{width:44px;padding:0;background:var(--bg)}
+.local{color:var(--green);font-size:13px}
+.local:before{content:"";display:inline-block;background:var(--green);border-radius:50%;width:7px;height:7px;vertical-align:2px;margin-right:6px}
+.hero{display:flex;position:relative;overflow:hidden;align-items:center;background:linear-gradient(122deg,var(--hero),var(--wash));min-height:242px;border-radius:26px;padding:36px 44px;margin:30px 0 32px}
+.heroCopy{position:relative;z-index:1;max-width:64%}
+.eyebrow{font-size:13px;letter-spacing:.06em;font-weight:650;color:var(--violet);display:flex;align-items:center;gap:7px}
+h1{font-size:clamp(27px,3.1vw,39px);letter-spacing:-.035em;line-height:1.3;margin:8px 0}
+.heroCopy p{color:var(--violet);font-size:16px}
+.primary,.primary:hover{background:var(--accent);color:var(--on);padding:11px 19px;box-shadow:0 5px 14px -9px #352577}
+.heroActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.heroActions .plain{background:var(--paper);color:var(--violet)}
+.heroArt{position:absolute;right:1%;width:37%;max-height:100%;bottom:0}
+#library{margin-bottom:26px}
+#myGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+#myGrid .course h3{overflow-wrap:anywhere}
+#myGrid .tools{display:flex;gap:4px;align-items:center}
+#myGrid .remove{font-size:13px;color:var(--sub);flex:none}
+#myGrid .flex h3,.resources .flex span{min-width:0;overflow-wrap:anywhere}
+.resources .flex button{flex:none}
+#today{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px 22px;margin-bottom:24px}
+#today .sectionName{margin-bottom:6px;flex-wrap:wrap;gap:5px}
+#today .suggest{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#today .suggest div{min-width:0}
+#today b{display:block;overflow-wrap:anywhere}
+#today .primary{flex:none}
+#today .caption{display:block}
+.schedule{align-self:flex-start;color:var(--green);font-size:13px;padding:4px 0;min-height:36px}
+.schedule:empty{display:none}
+.schedule:not(:empty)+.progress{margin-top:4px!important}
+@media(max-width:480px){#today{padding:15px}#today .suggest{flex-wrap:wrap}#today .primary{width:100%}}
+#myGrid .progress{margin:10px 0}
+#carry{flex-shrink:0;padding:8px 13px}
+#transferNote{margin:12px 0 0;color:var(--sub);font-size:13px}
+#courseGuide{margin:-3px 0 13px;color:var(--sub);font-size:14px}
+#courseGuide:empty{display:none}
+.sectionName{margin-bottom:15px}
+h2{font-size:21px;letter-spacing:-.01em}
+.caption{color:var(--sub);font-size:13px}
+.courses{display:grid;gap:17px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.course{display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:21px;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 28px -19px #24203a26}
+.category{display:flex;gap:13px;align-items:center}
+.category svg{width:48px;height:48px;flex-shrink:0;border-radius:15px}
+h3{font-size:18px;line-height:1.35;margin-bottom:4px}
+.course p{color:var(--sub);line-height:1.7;font-size:14px;margin:16px 0 auto}
+.progress{display:flex;gap:11px;align-items:center;margin:19px 0 14px}
+.track{height:6px;flex:1;border-radius:6px;background:var(--line);overflow:hidden}
+.track i{background:var(--accent);display:block;height:100%;border-radius:6px}
+.progress span{font-size:12px;color:var(--sub);white-space:nowrap}
+.buttons{display:flex;gap:5px}
+.buttons button{flex:1;padding:9px 3px;color:var(--sub)}
+.buttons [data-open]{flex:1.45;background:var(--wash);color:var(--accent)}
+.buttons [data-open]:hover{background:var(--accent);color:var(--on)}
+.resources{margin:24px 0;background:var(--paper);border-radius:18px;padding:15px 22px;border:1px solid var(--line)}
+.resources summary{cursor:pointer;font-weight:600;padding-block:5px}
+.resources .flex{border-top:1px solid var(--line);padding-top:9px;margin-top:10px;font-size:14px}
+.resources button{color:var(--accent)}
+#migrate p{font-size:14px;margin-top:9px;color:var(--sub)}
+#migrate button{padding-inline:6px}
+#migrate #syncMessage{color:var(--green)}
+footer{margin:24px 0 35px;display:flex;justify-content:center;gap:9px;align-items:flex-start;font-size:13px;color:var(--sub)}
+#reader{position:fixed;z-index:4;inset:0;background:var(--bg);display:flex;flex-direction:column}
+#reader .bar{background:var(--paper);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 8px 0;gap:4px}
+#reader b{font-size:14px;max-width:50vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#reader button{color:var(--accent);gap:3px;padding:6px 9px}
+body:has(#reader:not([hidden])){overflow:hidden}
+iframe{border:0;width:100%;flex:1;min-height:0}
+@media(max-width:920px){
+ .courses{gap:12px}.course{padding:16px}.category{gap:9px}.category svg{width:39px;height:39px}
+ .course h3{font-size:16px}.hero{padding:26px 28px;min-height:224px}
+}
+@media(max-width:760px){
+ .wrap{width:min(92%,570px)}header .wrap{height:60px}
+ .logo{font-size:18px;gap:6px}.logo svg{width:31px}.local{font-size:12px}
+ .hero{display:block;padding:21px 19px;margin:17px 0 23px;min-height:auto;border-radius:22px}
+ .heroCopy{max-width:none}h1{font-size:25px;max-width:90%}
+ .heroCopy p{font-size:14px;width:66%}.heroArt{width:39%;right:-1%;bottom:17%}
+ .heroActions{margin-top:17px;gap:8px}.heroActions button{padding:9px 14px}
+ h2{font-size:19px}.sectionName{margin-bottom:11px}
+ .courses{grid-template-columns:1fr}
+ .course{padding:17px 18px;border-radius:18px}
+ .category svg{width:44px;height:44px}
+ .category{gap:12px}.course h3{font-size:17px}
+ .course p{margin:11px 0 0}
+ .progress{margin:9px 0}
+ .resources{padding:12px 16px;margin:16px 0}
+ footer{margin-top:16px}
+}
+@media(max-width:370px){h1{font-size:22px}.hero{padding:16px}.heroActions button{font-size:13px;padding-inline:9px}.heroCopy p{width:70%;font-size:13px}.local{display:none}#reader button{font-size:13px;padding-inline:4px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></symbol>
+</defs></svg>
+<div id="home">
+<header><div class="wrap flex">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="23" height="28" rx="6" transform="rotate(-13 3 9)" fill="#afa3fd"/><rect x="11" y="4" height="30" width="24" rx="6" transform="rotate(9 23 19)" fill="#644dde" stroke="white" stroke-width="1.7"/><path d="M23 10Q23 18 31 19Q23 19 22 27Q22 19 15 18Q23 18 23 10" fill="#fff"/></svg>翻页背诵 <small>PRO</small></div>
+<div class="flex"><span class="local">离线可用</span><button id="shade" aria-label="切换深浅模式"><svg class="icon"><use href="#moon"/></svg></button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+ <div class="heroCopy">
+  <span class="eyebrow">期末书桌</span>
+  <h1>期末资料散在三处？</h1>
+  <p>管理学的课件、讲义和课堂笔记，按章整理成 9 道题。试试把三个出处合成一道计算题。</p>
+  <div class="heroActions"><button class="primary" data-open="editor">自己制卡 <svg class="icon"><use href="#next"/></svg></button><button id="exampleStart" class="plain" hidden>试背例题</button><button id="resume" class="plain" hidden>接着练</button></div>
+ </div>
+ <svg class="heroArt" aria-hidden="true" viewBox="0 0 390 265">
+  <ellipse cx="222" cy="230" rx="145" ry="15" fill="#8168ce" opacity=".18"/>
+  <path d="M21 146Q45 42 200 70T368 128" stroke="#a89ae5" fill="none" stroke-width="2" stroke-dasharray="3 6"/>
+  <g transform="rotate(-9 168 170)">
+   <path d="M73 155H280V227H73Q54 227 54 210V171Q54 155 73 155" fill="#6550cc"/>
+   <path d="M74 182H277V218H74Q61 218 61 204V195Q61 182 74 182" fill="#f3efff"/>
+   <rect x="57" y="154" width="226" height="30" rx="12" fill="#9082ee"/>
+   <path d="M87 193H268M78 205H270" stroke="#d8d3ef" stroke-width="3"/>
+   <path d="M245 193v48l-13-10-12 10v-48" fill="#ffaf54"/>
+  </g>
+  <g transform="rotate(-17 172 130)">
+   <rect x="98" y="45" width="161" height="137" rx="14" fill="#79c8b9" stroke="#438b83" stroke-width="2"/>
+   <path d="M115 65h61m-61 13h79" stroke="#dcfff4" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(10 236 118)">
+   <rect x="147" y="42" width="157" height="142" rx="15" fill="#c5bdff" stroke="#7259c8" stroke-width="2"/>
+   <rect x="147" y="33" width="157" height="142" rx="15" fill="#fffefa" stroke="#7259c8" stroke-width="2"/>
+   <path d="M175 27v17m28-17v17m28-17v17m28-17v17m28-17v17" stroke="#483288" stroke-linecap="round" stroke-width="6"/>
+   <path d="M189 74h77M189 101h85M189 128h41" stroke="#c5bbed" stroke-width="7" stroke-linecap="round"/>
+   <path d="m165 72 5 5 10-13m-15 36 5 5 10-13m-15 36 5 5 10-13" stroke="#26947d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="rotate(34 310 165)">
+   <rect x="297" y="71" width="24" height="141" rx="6" fill="#ffb952"/>
+   <rect x="297" y="71" width="24" height="20" rx="6" fill="#f18c7e"/><path d="M297 93h24" stroke="#5f53a1" stroke-width="6"/>
+   <path d="M297 210h24l-12 27Z" fill="#f8dfb9"/><path d="m304 226 5 11 5-11" fill="#43365f"/>
+  </g>
+  <path d="M67 48q2 19 20 21-18 2-20 21Q65 71 47 69q18-2 20-21M336 28q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12" fill="#ffa642"/>
+ </svg>
+ </section>
+ <section id="today" hidden>
+  <div class="sectionName flex"><h2>今天先练</h2><span id="summary" class="caption"></span></div>
+  <div class="suggest"><div><b id="firstCourse"></b><span class="caption" id="firstReason"></span></div>
+   <button id="firstRun" class="primary"></button>
+  </div>
+ </section>
+ <section id="library" hidden>
+  <div class="flex sectionName"><h2>我的课程</h2><button id="carry" class="primary"><svg class="icon"><use href="#down"/></svg>打包我的书桌</button></div>
+  <p id="courseGuide" role="status"></p>
+  <div id="myGrid"></div>
+  <p id="transferNote">只打包「我的课程」中的题目、答案与原图，附空白制卡工具。进度和可编辑草稿请另存。留意资料隐私。</p>
+ </section>
+ <div id="sampleHeading" class="flex sectionName"><h2>试练一门课</h2><span class="caption" id="total">3 套原创示例 · 29 题</span></div>
+ <div id="examples" class="courses">
+  <section class="course" data-course="management">
+   <div class="category">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#e1f5ef"/><g fill="none" stroke="#168976" stroke-width="2.2" stroke-linecap="round"><rect x="14" y="11" width="21" height="27" rx="4"/><path d="M20 20h9m-9 6h9m-9 6h5M11 18h5m-5 7h5m-5 7h5"/></g><rect x="20" y="8" width="10" height="6" rx="2" fill="#7ddac2" stroke="#168976" stroke-width="2"/></svg>
+    <div><h3>管理学</h3><span class="caption">9 题 · 关键词挖空</span></div>
+   </div>
+   <p>用课件、讲义和笔记整理三章知识点，逐空回忆简答题。</p>
+  </section>
+  <section class="course" data-course="computing">
+   <div class="category">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#ebe7ff"/><g fill="none" stroke="#6955c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="12" width="28" height="20" rx="3"/><path d="M24 32v5m-6 0h12m-9-19-5 4 5 4m6-8 5 4-5 4"/></g></svg>
+    <div><h3>大学计算机基础</h3><span class="caption">12 题 · 模拟自测</span></div>
+   </div>
+   <p>单选、多选、判断混合练习，交卷后看漏选和错选。</p>
+  </section>
+  <section class="course" data-course="diagram">
+   <div class="category">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#fff0d6"/><path d="M11 11v25h26Z" fill="#ffde9e" stroke="#a56c13" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 29h7v7" stroke="#a56c13" stroke-width="2.2" fill="none"/><circle cx="32" cy="15" r="5" fill="#f19d43"/></svg>
+    <div><h3>几何识图</h3><span class="caption">8 题 · 遮挡标注</span></div>
+   </div>
+   <p>一张图拆成三道识图题。哪个位置记不住，就单独给它加星。</p>
+  </section>
+ </div>
+ <details class="resources"><summary>下载单独的网页和打印资料</summary>
+  <div id="files"></div>
+  <p class="caption" id="pdfGuide">自测卷末尾附有答案。只想练习时，在打印设置中选前面的题目页。</p>
+ </details>
+ <details class="resources" id="migrate">
+  <summary>换设备 · 多科进度备份</summary>
+  <p id="syncScope"></p>
+  <p>在新设备打开同一份书桌，再选进度文件。只合并匹配的课程，保留两边的星标、较新的自评和本机已设的考试时间。练习次数取较大值。</p>
+  <button id="syncExport">导出进度</button><button id="syncImport">合并进度</button><button id="syncUndo" hidden>撤销合并</button>
+  <input type="file" id="syncFile" accept=".json" hidden>
+  <p id="syncMessage" role="status"></p>
+ </details>
+ <footer>本机离线使用。换设备需另存书桌和进度，编辑草稿请在制卡页保存。</footer>
+</main>
+</div>
+<div id="reader" hidden>
+ <div class="bar flex"><button id="return"><svg class="icon"><use href="#back"/></svg>书桌</button><b id="readerName"></b><button id="standalone">另存网页</button></div>
+</div>
+<script>
+'use strict';
+@@CORE_JS@@
+const files=@@FILES@@;
+const shell='@@SHELL@@';
+const $=id=>document.getElementById(id);
+const pages=new Map();
+function el(tag,txt,cls=''){
+ const v=document.createElement(tag);v.className=cls;v.textContent=txt;return v
+}
+const storage='recall-desk:v1:';
+function get(key,otherwise=null){
+ try{return JSON.parse(localStorage.getItem(storage+key)??'null')??otherwise}catch{return otherwise}
+}
+function put(key,value){try{localStorage.setItem(storage+key,JSON.stringify(value))}catch{}}
+let dark=get('dark',matchMedia('(prefers-color-scheme:dark)').matches);
+function paint(){
+ document.documentElement.classList.toggle('dark',dark);
+ $('shade').querySelector('use').setAttribute('href',dark?'#sun':'#moon');
+ $('shade').setAttribute('aria-label',dark?'切换到浅色':'切换到深色')
+}
+$('shade').onclick=()=>{
+ dark=!dark;paint();put('dark',dark);
+ for(const view of pages.values())view.contentWindow?.deskTheme?.(dark,true)
+};
+paint();
+let current='',last=get('last',''),backTo=null,changed=false;
+function bytes(raw){return Uint8Array.from(atob(raw),c=>c.charCodeAt(0))}
+function base64(text){
+ const data=new TextEncoder().encode(text);
+ const sequence=[];
+ for(let i=0;i<data.length;i+=24576)sequence.push(String.fromCharCode(...data.subarray(i,i+24576)));
+ return btoa(sequence.join(''))
+}
+function sendFile(data,type,name){
+ const link=el('a','');
+ link.href=URL.createObjectURL(new Blob([data],{type}));
+ link.download=name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_');
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+function save(id,which){
+ const item=files[id],isPage=which==='html';
+ const name=isPage?item.name+'.html':which==='pdf'?item.pdfName+'.pdf':'管理学速记表.pdf';
+ sendFile(bytes(item[which]),isPage?'text/html;charset=utf-8':'application/pdf',name)
+}
+function linkFile(id,type,name){
+ const item=el('div','','flex'),b=el('button','下载');
+ b.setAttribute('aria-label','下载'+name);b.onclick=()=>save(id,type);
+ item.append(el('span',name),b);$('files').append(item)
+}
+function openPage(code,mode){
+ if(!Object.hasOwn(files,code))return;
+ clearSyncUndo();
+ const data=files[code];
+ if(!current)backTo=document.activeElement;
+ current=code;
+ if(code!=='editor'){last=code;put('last',code)}
+ $('readerName').textContent=data.name;
+ $('standalone').textContent=code==='editor'?'存空白工具':'另存网页';
+ $('home').hidden=true;$('reader').hidden=false;
+ for(const [name,view] of pages)view.hidden=name!==code;
+ function start(view){
+  if(!mode||current!==code)return;
+  const doc=view.contentDocument;
+  if(!doc||doc.querySelector('dialog[open]'))return;
+  const due=doc.getElementById('dueNow');
+  if(mode==='due'&&due)due.click();
+  else if(mode==='plan')doc.getElementById('planBtn')?.click()
+  else if(mode==='example')view.contentWindow?.deskExample?.('c2')
+ }
+ if(!pages.has(code)){
+  // Only bundled original pages are loaded. Nothing here executes an imported HTML file.
+  const view=el('iframe','');view.title=data.name;view.dataset.page=code;
+  view.addEventListener('load',()=>{
+   if(code==='editor'){
+    try{view.contentWindow.attachDesk(addCourse)}catch{$('readerName').textContent='制卡 · 请单独下载'}
+   }
+   if(get('dark')!==null)view.contentWindow?.deskTheme?.(dark,false);
+   start(view)
+  });
+  view.srcdoc=new TextDecoder().decode(bytes(data.html));
+  $('reader').append(view);pages.set(code,view)
+ }else start(pages.get(code));
+ $('return').focus({preventScroll:true})
+}
+function home(){
+ current='';$('home').hidden=false;$('reader').hidden=true;
+ update();backTo?.focus({preventScroll:true})
+}
+function show(code,mode){
+ if(!Object.hasOwn(files,code))return;
+ try{history.pushState({page:code},'','#'+code)}catch{}
+ openPage(code,mode)
+}
+window.onpopstate=()=>{const id=history.state?.page;if(Object.hasOwn(files,id))openPage(id);else home()};
+$('return').onclick=()=>{
+ // Subframes can add entries of their own. Always return to the desk in one tap.
+ try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+ home()
+};
+$('standalone').onclick=()=>save(current,'html');
+$('resume').onclick=()=>show(last);
+$('exampleStart').onclick=()=>show('management','example');
+$('home').querySelector('[data-open]').onclick=()=>show('editor');
+function wireCard(card){
+ const id=card.dataset.course,f=files[id];
+ if(!f)return;
+ const progress=el('div','','progress'),track=el('div','','track');
+ track.append(el('i',''));progress.append(track,el('span',''));
+ const group=el('div','','buttons'),run=el('button','开始练习'),paper=el('button','试卷 PDF');
+ run.dataset.open=id;run.onclick=()=>show(id);paper.onclick=()=>save(id,'pdf');
+ if(!f.pdf){paper.textContent='单独下载';paper.onclick=()=>save(id,'html')}
+ const plan=el('button','','schedule');plan.onclick=()=>show(id,'plan');
+ plan.setAttribute('aria-label',f.name+'的冲刺计划');
+ group.append(run,paper);card.append(plan,progress,group)
+}
+const mine=()=>Object.keys(files).filter(id=>id.startsWith('mine-'));
+function addCourse({key,name,page,ids,pic}){
+ if(current!=='editor'||!name||!page||!ids.length)return;
+ const id='mine-'+key,old=files[id];
+ if(old&&!confirm('用这份内容替换本次书桌里的同名课程？要保留两份，请取消后修改题库名称。'))return;
+ if(!old&&mine().length>=20){alert('最多放 20 门课，请先打包这份书桌。');return}
+ const total=mine().reduce((n,k)=>k===id?n:n+files[k].html.length,0);
+ if(total+Math.ceil(new TextEncoder().encode(page).length*4/3)>48*1024*1024){
+  alert('书桌会超过 48 MiB。请单独下载这门课，或缩小图片再试。');return
+ }
+ pages.get(id)?.remove();pages.delete(id);
+ files[id]={name,key,ids,pic,html:base64(page)};
+ changed=true;refreshLibrary();$('return').click();
+ $('library').scrollIntoView({block:'start'})
+}
+function refreshLibrary(){
+ clearSyncUndo();
+ $('myGrid').replaceChildren();$('files').replaceChildren();
+ const custom=mine(),examples=Object.hasOwn(files,'management');
+ $('migrate').hidden=!custom.length&&!examples;
+ $('syncScope').textContent=(custom.length?'只备份「我的课程」中的进度。':'只备份示例课程的进度。')+'文件含题号、考试时间和学习记录，不含题面、答案、图片和草稿。';
+ $('sampleHeading').hidden=$('examples').hidden=$('pdfGuide').hidden=!examples;
+ if(!examples)document.querySelector('.resources summary').textContent='单独下载课程和制卡工具';
+ $('library').hidden=!custom.length;
+ if(!examples){
+  $('home').querySelector('h1').textContent=custom.length?'今天先复习哪一科？':'把笔记变成随身题库';
+  $('home').querySelector('.heroCopy p').textContent=custom.length?'已收好 '+custom.length+' 门课。点课程开始练习，或再做一套题。':'从制卡页添加一门课，记得另存为新书桌。'
+ }
+ for(const id of custom){
+  const f=files[id],card=el('section','','course'),row=el('div','','flex');
+  card.dataset.course=id;
+  const remove=el('button','移除','remove');
+  remove.onclick=()=>{
+   if(!confirm('只从当前书桌移除这门课？之前下载的文件和浏览器练习进度不会删除。'))return;
+   delete files[id];pages.get(id)?.remove();pages.delete(id);changed=true;refreshLibrary();update()
+  };
+  row.append(el('h3',f.name),remove);
+  card.append(row,el('span',f.ids.length+' 题 · 识图 '+f.pic+' 题','caption'));
+  $('myGrid').append(card);wireCard(card)
+ }
+ $('courseGuide').textContent=changed?'更改暂存在当前页面，关页前请点「打包我的书桌」。':'';
+ linkFile('editor','html','离线制卡 · 空白工具 HTML');
+ for(const [id,f] of Object.entries(files)){
+  if(id==='editor')continue;
+  linkFile(id,'html',f.name+' · 离线 HTML');
+  if(f.pdf)linkFile(id,'pdf',f.pdfName+' · PDF');
+  if(f.notes)linkFile(id,'notes','管理学速记表 · PDF')
+ }
+}
+$('carry').onclick=()=>{
+ const payload={editor:files.editor};
+ for(const id of mine())payload[id]=files[id];
+ const json=JSON.stringify(payload).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+ const html=new TextDecoder().decode(bytes(shell)).replace('@@'+'SHELL@@',()=>shell).replace('@@'+'FILES@@',()=>json);
+ sendFile(html,'text/html;charset=utf-8','我的期末书桌-'+mine().length+'门课.html');
+ $('courseGuide').textContent='已请求下载，请确认文件保存成功再关闭页面。编辑原稿请回制卡页另存。';
+};
+@@SYNC_JS@@
+for(const card of document.querySelectorAll('#examples [data-course]'))wireCard(card);
+refreshLibrary();
+function readRecord(id){
+ const frame=pages.get(id)?.contentWindow;
+ try{
+  if(frame?.deskState)return frame.deskState();
+  return JSON.parse(localStorage.getItem('recall-studio-pro:v1:'+files[id].key)||'{}')||{}
+ }catch{return {}}
+}
+function agenda(rows){
+ const custom=mine().length>0;
+ const active=rows.filter(x=>x.id.startsWith('mine-')===custom&&!x.past);
+ const due=active.reduce((a,x)=>a+x.due,0),weak=active.reduce((a,x)=>a+x.weak,0);
+ const list=active.filter(x=>x.due||x.time||x.weak);
+ $('today').hidden=!list.length;
+ if(!list.length)return;
+ const rank=x=>x.time&&x.time-Date.now()<=86400000?0:x.due?1:x.time?2:3;
+ list.sort((a,b)=>rank(a)-rank(b)||(a.time||Infinity)-(b.time||Infinity)||b.due-a.due||b.weak-a.weak);
+ const first=list[0];
+ $('summary').textContent=(custom?'我的课程':'示例')+' · 到期 '+due+' 题 · 薄弱 '+weak+' 题';
+ $('firstCourse').textContent=files[first.id].name;
+ const why=rank(first)===0?'24 小时内考试':first.due?'已到复习时间':first.time?'下一门考试':'优先补薄弱题';
+ $('firstReason').textContent=[why,first.time?first.date:'',first.due?'到期 '+first.due+' 题':'',first.weak?'薄弱 '+first.weak+' 题':''].filter(Boolean).join(' · ');
+ $('firstRun').textContent=first.due?'练到期题':'看冲刺计划';
+ $('firstRun').onclick=()=>show(first.id,first.due?'due':'plan')
+}
+function update(){
+ const rows=[],now=Date.now();
+ let total=0,seen=0;
+ $('resume').hidden=!Object.hasOwn(files,last)||last==='editor';
+ $('exampleStart').hidden=!files.management||!$('resume').hidden||mine().length>0;
+ for(const card of document.querySelectorAll('[data-course]')){
+  const id=card.dataset.course,f=files[id];if(!f)continue;
+  const data=readRecord(id),marks=data.marks||{};
+  const time=Number.isSafeInteger(data.deadline)&&data.deadline>0?data.deadline:0;
+  const past=!!time&&time<=now;
+  const date=time?new Date(time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const due=f.ids.filter(k=>data.reviews?.[k]?.due<=now).length;
+  const weak=f.ids.filter(k=>[1,2].includes(marks[k])).length;
+  rows.push({id,time,past,date,due,weak});
+  const count=f.ids.filter(id=>[1,2,3].includes(marks[id])).length;
+  card.querySelector('.schedule').textContent=past?'考试时间已过 · 修改':[
+   time?date+' 考试':id.startsWith('mine-')||count?'设考试时间':'',due?'到期 '+due:'',weak?'薄弱 '+weak:''
+  ].filter(Boolean).join(' · ');
+  if(!id.startsWith('mine-')){total+=f.ids.length;seen+=count}
+  card.querySelector('.track i').style.width=count/f.ids.length*100+'%';
+  card.querySelector('.progress span').textContent='已练 '+count+' / '+f.ids.length;
+  card.querySelector('[data-open]').textContent=count?'继续练习':'开始练习'
+ }
+ $('total').textContent=seen?'已练 '+seen+' / '+total+' 题':'3 套原创示例 · '+total+' 题';
+ agenda(rows)
+}
+update();
+setInterval(()=>{if(!current&&!document.hidden)update()},60000);
+document.addEventListener('visibilitychange',()=>{if(!current&&!document.hidden)update()});
+if(Object.hasOwn(files,history.state?.page))openPage(history.state.page);
+</script>
+</body>
+</html>

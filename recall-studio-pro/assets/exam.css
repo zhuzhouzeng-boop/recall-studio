@@ -1,0 +1,94 @@
+.focus #overview{display:none}
+#overview{background:var(--wash);border-radius:12px;font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+#overview summary{padding:11px 14px;color:var(--accent);font-weight:620}
+#overview p{padding:0 14px 12px;line-height:1.8}
+#overview b{color:var(--accent);margin-right:10px}
+@media(max-width:800px){#overview{margin:8px 0 0;font-size:13px}}
+#exam #examKind{width:100%;margin-top:8px}
+.bulkCheck{width:100%;margin-top:12px;background:var(--wash)}
+.examChapters{margin-top:12px}
+#examPanel .examChapters .row{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr auto;gap:14px;margin:0;padding:6px 1px;font-size:14px}
+#examPanel .examChapters .meter{margin:0;height:7px}
+.examChapters small{min-width:38px;text-align:right}
+.redoList details{margin:6px 0;font-size:14px}
+.redoList summary{color:var(--accent)}
+.redoList details p{padding:6px 10px;background:var(--soft)}
+.examHead .eyebrow{min-width:0}
+#examPanel .answerMap{background:var(--wash);flex:none}
+.itemIndex{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:16px 0 4px}
+.itemIndex button{background:var(--soft);border:1px solid var(--line)}
+#examPanel .itemIndex .filled{background:var(--mint);color:var(--green)}
+.itemIndex button[aria-current=true]{border-color:var(--accent)}
+#flash:has(#flashChoices:not([hidden])) #art{display:none}
+#flash:has(#flashChoices:not([hidden])) #textArea{width:100%;padding-bottom:0}
+#flash:has(#flashChoices:not([hidden])) #prompt{padding-block:12px;min-height:0}
+#flash:has(#flashChoices:not([hidden])) #status{display:none}
+#flash:has(#flashChoices:not([hidden])) #question{font-size:clamp(18px,2vw,23px)}
+.choices{display:grid;gap:9px;margin:12px 0}
+#flashChoices .option,#examPanel .choices .option{border:1px solid var(--line);color:var(--text);background:var(--soft);padding:10px 12px;width:100%;min-height:48px;display:flex;justify-content:flex-start;text-align:left;gap:10px;font-weight:500;font-size:16px;white-space:normal;overflow-wrap:anywhere}
+.choices b{border:1px solid var(--line);width:27px;height:27px;display:grid;place-items:center;background:var(--paper);border-radius:8px;font-size:14px;flex:none}
+.choices span{flex:1;min-width:0}
+.choices small{font-size:13px;flex:none}
+.choices .option:disabled{opacity:1}
+#flashChoices button.option[aria-pressed=true],#examPanel .choices button.option[aria-pressed=true]{border-color:var(--accent);background:var(--wash);color:var(--accent)}
+#flashChoices button.option.right,#examPanel .choices button.option.right{border-color:var(--green);background:var(--mint);color:var(--green)}
+#flashChoices button.option.wrong,#examPanel .choices button.option.wrong{border-color:var(--red);background:var(--rose);color:var(--red)}
+.pickHint{font-size:13px;color:var(--muted)}
+.printedChoices{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin-bottom:6px}
+@media screen and (max-width:540px){.printedChoices{grid-template-columns:1fr}}
+.examEntry{margin:0 0 12px;gap:12px}
+.examEntry #deckName{margin:0;min-width:0;color:var(--text);font-weight:600}
+.focus .examEntry{display:none}
+#examOpen{color:var(--accent);background:var(--wash);font-size:14px;flex:none;border:1px solid var(--light)}
+#examOpen .ico{width:17px}
+#exam[open]{display:flex;flex-direction:column;gap:14px;width:min(94vw,590px);overflow:hidden;padding:24px}
+#examTitle{outline:0;font-size:20px}
+#examPanel{overflow:auto;overscroll-behavior:contain;min-height:0;overflow-wrap:anywhere;scroll-padding:5px;padding:2px}
+#examPanel>.row:first-child{margin-bottom:8px}
+#examPanel button:not(.examPic){color:var(--accent);font-size:14px;padding-inline:8px}
+#exam .subtle,#exam small,.examHint{color:var(--muted);line-height:1.55;font-size:13px}
+#exam .chapterList{display:grid;gap:8px}
+#exam label{display:flex;align-items:center;gap:11px;cursor:pointer;min-height:46px}
+#exam .chapterList label{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft)}
+#exam .chapterList label:has(:checked){border-color:var(--light);background:var(--wash);color:var(--accent)}
+#exam label span{font-weight:580;min-width:0}
+#exam input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--accent)}
+#exam label:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+#exam small{margin-left:auto;flex:none}
+#exam select{width:auto;padding:8px 12px}
+#exam .rangeLine{margin-top:14px}
+#exam .meter{margin:0 0 20px;height:5px}
+#exam .eyebrow{color:var(--accent);font-weight:600;font-size:14px}
+#exam .scenario{font-size:15px;color:var(--muted);margin-top:10px}
+#exam h3{margin:9px 0 20px;line-height:1.5;font-size:clamp(19px,3.6vw,23px)}
+#exam textarea{font:inherit;font-size:16px;color:var(--text);border:1px solid var(--line);border-radius:14px;resize:vertical;width:100%;padding:14px;background:var(--soft);display:block}
+#exam textarea::placeholder{color:var(--muted)}
+#exam .myDraft{white-space:pre-wrap;margin:14px 0}
+#exam .solutionBox{background:var(--mint);padding:16px;border-radius:14px}
+#exam .solutionBox b,#exam .examResult strong{color:var(--green)}
+#exam ol{padding-left:1.5em;margin:6px 0 10px}
+#exam li+li{margin-top:6px}
+#exam .examResult{background:var(--mint);border-radius:16px;padding:18px;text-align:center}
+#exam .examResult strong{font-size:36px;letter-spacing:-.04em}
+#exam .redoList li{padding:10px 0;border-bottom:1px solid var(--line)}
+#exam .redoList small{display:block;margin-top:5px}
+#exam .examButtons{display:flex;gap:10px}
+#exam .examButtons button{flex:1;background:var(--soft);border-radius:14px;min-height:48px;padding:10px 4px}
+#exam .examButtons .primary{background:var(--accent);color:var(--on)}
+#exam .examButtons .repeatBtn{background:var(--rose);color:var(--red)}
+#exam .examHint{font-size:12px}
+#examDiscard{padding:0 6px;color:var(--red);flex:none;font-size:13px}
+#exam .examPic{display:block;width:100%;padding:0;line-height:0;margin:0 auto 16px;background:transparent}
+#examCanvas{display:inline-block;max-width:100%;position:relative;cursor:zoom-in}
+#examCanvas img{display:block;max-width:100%;max-height:38svh}
+@media(max-width:800px){
+ .examEntry{margin:8px 0}
+ #examOpen{font-size:13px;padding:8px 11px}
+ #exam[open]{width:100%;max-height:94dvh;padding:18px 18px max(14px,env(safe-area-inset-bottom));gap:10px}
+ #exam .examButtons{gap:7px}
+ #exam .examButtons button{font-size:15px}
+}
+@media(max-height:490px){
+ #exam[open]{display:block;overflow-y:auto;max-height:100dvh}
+ #examPanel{overflow:visible;margin-block:12px}
+}

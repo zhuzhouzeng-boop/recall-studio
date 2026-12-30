@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+<rect width="640" height="400" rx="22" fill="#f6f7ff"/>
+<path d="M140 65V320H505Z" fill="#e1defc" stroke="#5142b0" stroke-linejoin="round" stroke-width="5"/>
+<path d="M140 290h30v30" fill="none" stroke="#5142b0" stroke-width="4"/>
+<path d="M451 320a54 54 0 0 1 10-31" stroke="#078074" stroke-width="4" fill="none"/>
+<g fill="#068377"><circle cx="140" cy="65" r="6"/><circle cx="140" cy="320" r="6"/><circle cx="505" cy="320" r="6"/></g>
+<g font-family="sans-serif" font-size="27" font-weight="bold" fill="#283052" text-anchor="middle">
+<text x="140" y="43">A</text><text x="111" y="350">B</text><text x="539" y="342">C</text>
+<text x="86" y="202">对边</text><text x="323" y="368">邻边</text><text x="375" y="179">斜边</text><text x="424" y="306" fill="#078074">θ</text>
+</g></svg>
