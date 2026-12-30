@@ -2,10 +2,10 @@
 name: recall-studio
 description: 把用户提供的讲义、笔记、Word、PPT、PDF、问答表或标注图做成单文件离线背诵网页。用于闪卡制题、分步背简答、遮挡图注识图、单个结构收藏、随机抽背和薄弱题复习。仅需普通摘要、解答一道题或编辑原文时不触发。
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
 ---
 
-# 翻页背诵
+# 大学生期末自救指南——万用背诵
 
 把这次用户指定的材料制成能直接打开的 HTML。使用浏览器内置功能记录自评和重点。生成脚本依赖 Python 3.9+，不需要访问服务器、注册账号或配置密钥。下文命令以技能目录为基准，输入和输出用用户工作区中的完整路径。
 
@@ -37,7 +37,7 @@ python scripts/build.py "题库.json" -o "背诵自测.html"
 ## 无资料试用
 
 ```text
-python scripts/build.py references/demo.json -o "翻页背诵体验.html"
+python scripts/build.py references/demo.json -o "万用背诵体验.html"
 ```
 
 预期共 8 题，含同一张原创三角形图上的 3 道独立识图题。只有演示请求才使用示例内容。

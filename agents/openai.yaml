@@ -1,4 +1,4 @@
 interface:
-  display_name: "翻页背诵 · 讲义制卡与识图自测"
+  display_name: "大学生期末自救指南——万用背诵"
   short_description: "把笔记、课件和标注图做成可离线背诵、逐点翻答案的互动卡片"
   default_prompt: "用 $recall-studio 把我的资料整理成带来源的背诵卡和识图练习，生成离线网页。"

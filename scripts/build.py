@@ -130,7 +130,7 @@ def render(d):
     return template.replace("@@DECK@@",encoded)
 
 def main():
-    ap=argparse.ArgumentParser(description="翻页背诵 · 离线网页生成器")
+    ap=argparse.ArgumentParser(description="大学生期末自救指南——万用背诵 · 离线网页生成器")
     ap.add_argument("input",type=Path)
     ap.add_argument("-o","--output",type=Path)
     ap.add_argument("--title")

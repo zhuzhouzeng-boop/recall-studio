@@ -221,7 +221,7 @@ def desk(sources):
     return desk_html(files)
 
 def main():
-    ap=argparse.ArgumentParser(description="翻页背诵 Pro · 离线网页生成器")
+    ap=argparse.ArgumentParser(description="大学生期末自救指南——万用背诵（pro） · 离线网页生成器")
     ap.add_argument("input",type=Path,nargs="?")
     ap.add_argument("--workshop",action="store_true",help="生成独立的图文制卡工具，无需输入题库")
     ap.add_argument("--desk",action="store_true",help="生成可在浏览器里添加自制课程的期末书桌")

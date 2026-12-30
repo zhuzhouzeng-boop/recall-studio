@@ -1,4 +1,4 @@
 interface:
-  display_name: "翻页背诵 Pro · 大学生期末自学资料整理"
+  display_name: "大学生期末自救指南——万用背诵（pro）"
   short_description: "期末按章制卡、模拟自测、错题重练，多门课装进一个离线网页"
   default_prompt: "用 $recall-studio-pro 按考试范围整理我的课件、讲义和课堂笔记。合并重复内容，保留出处，列出待核对项，选取适合挖空的关键词，生成能自测、重练错题和打印速记表的离线网页。"
